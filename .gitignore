@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+
+# build outputs
+/dist
+/release
+/out
+/build
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# env files (important if you add secrets later)
+.env
+.env.*
+!.env.example
+
+# IDE / editor
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+
+# Electron-specific
+*.asar
+
+# misc
+coverage
+*.log
+
+# Vite cache
+.vite/
