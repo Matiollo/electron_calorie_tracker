@@ -38,6 +38,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 720,
     height: 750,
+    icon: path.join(__dirname, 'assets/icon.ico'),
     transparent: true,
     backgroundColor: 'rgba(0, 0, 0, 0)',
     frame: false,
@@ -53,7 +54,6 @@ function createWindow() {
 
   if (app.isPackaged) {
     win.loadFile(path.join(__dirname, 'dist', 'index.html'));
-    win.webContents.openDevTools({ mode: 'detach' });
   } else {
     const http = require('http');
     const devUrl = 'http://localhost:5173';
