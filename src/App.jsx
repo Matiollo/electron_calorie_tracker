@@ -422,25 +422,27 @@ export default function App() {
             <CardTitle className={`${textClass} text-base`}>Last 14 Days</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={180}>
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke={theme === 'dark' ? '#404040' : '#d1d5db'} />
-                <XAxis dataKey="date" stroke="#6b7280" style={{ fontSize: '10px' }} />
-                <YAxis stroke="#6b7280" style={{ fontSize: '10px' }} />
-                <Tooltip contentStyle={{
-                  backgroundColor: theme === 'dark' ? 'rgba(42,42,42,0.95)' : 'rgba(255,255,255,0.95)',
-                  border: `1px solid ${theme === 'dark' ? '#404040' : '#d1d5db'}`,
-                  borderRadius: '6px',
-                  color: theme === 'dark' ? '#fff' : '#000',
-                  fontSize: '12px',
-                }} />
-                <Legend wrapperStyle={{ fontSize: '11px' }} />
-                <Line type="monotone" dataKey="calories" stroke="#f97316" strokeWidth={2}
-                  dot={{ fill: '#f97316', r: 3 }} name="Calories (kcal)" />
-                <Line type="monotone" dataKey="water" stroke="#6b7280" strokeWidth={2}
-                  dot={{ fill: '#6b7280', r: 3 }} name="Water (ml)" />
-              </LineChart>
-            </ResponsiveContainer>
+            {dataLoaded && (
+              <ResponsiveContainer width="100%" height={180}>
+                <LineChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke={theme === 'dark' ? '#404040' : '#d1d5db'} />
+                  <XAxis dataKey="date" stroke="#6b7280" style={{ fontSize: '10px' }} />
+                  <YAxis stroke="#6b7280" style={{ fontSize: '10px' }} />
+                  <Tooltip contentStyle={{
+                    backgroundColor: theme === 'dark' ? 'rgba(42,42,42,0.95)' : 'rgba(255,255,255,0.95)',
+                    border: `1px solid ${theme === 'dark' ? '#404040' : '#d1d5db'}`,
+                    borderRadius: '6px',
+                    color: theme === 'dark' ? '#fff' : '#000',
+                    fontSize: '12px',
+                  }} />
+                  <Legend wrapperStyle={{ fontSize: '11px' }} />
+                  <Line type="monotone" dataKey="calories" stroke="#f97316" strokeWidth={2}
+                    dot={{ fill: '#f97316', r: 3 }} name="Calories (kcal)" />
+                  <Line type="monotone" dataKey="water" stroke="#6b7280" strokeWidth={2}
+                    dot={{ fill: '#6b7280', r: 3 }} name="Water (ml)" />
+                </LineChart>
+              </ResponsiveContainer>
+            )}
           </CardContent>
         </Card>
       </div>
